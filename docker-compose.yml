@@ -1,0 +1,20 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # DB 서버 설정
+  db:
+    image: postgres:15
+    container_name: team_news_db  # 컨테이너 이름 (팀 공용)
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: news_db      # [중요] 여기서 'news_db'라는 방을 자동으로 만듭니다!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # 데이터를 컴퓨터에 영구 저장
+
+volumes:
+  postgres_data:
